@@ -1,0 +1,105 @@
+---
+import "./theme.css";
+
+type NavigationLink = { href: string; label: string };
+type NavigationCategory = {
+  label: string;
+  subtitle?: string;
+  icon?: string;
+  children: NavigationLink[];
+};
+type NavigationSection = { label: string; items: NavigationCategory[] };
+
+interface Props {
+  title?: string;
+  siteName?: string;
+  description?: string;
+  navigation?: NavigationSection[];
+}
+
+const {
+  title = "Knowledge Base",
+  siteName = "Knowledge Base",
+  description = "Technical notes and operational guides.",
+  navigation = [],
+} = Astro.props;
+const currentPath = Astro.url.pathname;
+const normalizePath = (path: string) => path.replace(/\/+$/, "") || "/";
+const isActive = (href: string) => {
+  const target = normalizePath(href);
+  const current = normalizePath(currentPath);
+  return target === "/" ? current === "/" : current === target || current.startsWith(target + "/");
+};
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>{title} | {siteName}</title>
+  </head>
+  <body>
+    <aside class="sidebar" aria-label="站点导航">
+      <a class="brand" href="/" aria-label="返回知识库首页">
+        <span class="brand-mark" aria-hidden="true">KB</span>
+        <span>
+          <span class="brand-name">{siteName}</span>
+          <span class="brand-caption">NOTES & RUNBOOKS</span>
+        </span>
+      </a>
+      <nav aria-label="知识库目录">
+        <a class="nav-link" href="/" aria-current={isActive("/") ? "page" : undefined}>
+          <span class="nav-icon" aria-hidden="true">⌂</span>
+          <span>
+            <span class="nav-title">知识库首页</span>
+            <span class="nav-subtitle">Overview</span>
+          </span>
+        </a>
+        {navigation.map((section) => (
+          <div class="nav-group">
+            <div class="nav-label">{section.label}</div>
+            <ul class="nav-list">
+              {section.items.map((item) => (
+                <li>
+                  <details class="tree-group" open={item.children.some((child) => isActive(child.href))}>
+                    <summary class="tree-trigger">
+                      <span class="nav-icon" aria-hidden="true">{item.icon ?? "•"}</span>
+                      <span class="tree-heading">
+                        <span class="nav-title">{item.label}</span>
+                        {item.subtitle && <span class="nav-subtitle">{item.subtitle}</span>}
+                      </span>
+                      <span class="tree-chevron" aria-hidden="true">⌄</span>
+                    </summary>
+                    <ul class="tree-children">
+                      {item.children.map((child) => (
+                        <li>
+                          <a class="tree-link" href={child.href} aria-current={isActive(child.href) ? "page" : undefined}>
+                            {child.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+      <div class="sidebar-footer"><strong>{description}</strong></div>
+    </aside>
+    <main class="main">
+      <div class="main-inner">
+        <div class="topbar">
+          <div class="breadcrumb">KNOWLEDGE BASE <span aria-hidden="true">/</span> NOTES</div>
+          <div class="status"><span class="status-dot" aria-hidden="true"></span>笔记目录自动生成</div>
+        </div>
+        <article class="page-content"><slot /></article>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,16 +1,11 @@
 ---
----
+import SiteLayout from "@ops-runbook/astro-notes-theme/layout";
+import HomePage from "@ops-runbook/astro-notes-theme/home";
+import { getHomePageData, getSiteNavigation } from "../lib/site-notes";
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+const { title, description, siteName, hero, categories } = await getHomePageData();
+const navigation = await getSiteNavigation();
+---
+<SiteLayout siteName={siteName} title={title} description={description} navigation={navigation}>
+  <HomePage hero={hero} categories={categories} />
+</SiteLayout>

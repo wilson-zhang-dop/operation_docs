@@ -1,0 +1,43 @@
+services:
+  grafana:
+    image: grafana/grafana:13.3.1
+    container_name: grafana
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_admin_password
+      GF_PATHS_DATA: /var/lib/grafana
+      GF_SERVER_ROOT_URL: https://<DOMAIN>/grafana/
+      GF_SERVER_SERVE_FROM_SUB_PATH: "false"
+      GF_DATABASE_TYPE: postgres
+      GF_DATABASE_HOST: postgres:5432
+      GF_DATABASE_NAME: grafana_db
+      GF_DATABASE_USER: grafana_app
+      GF_DATABASE_PASSWORD__FILE: /run/secrets/grafana_app_password
+      GF_DATABASE_SSL_MODE: disable
+    secrets:
+      - grafana_admin_password
+      - grafana_app_password
+    volumes:
+      - /srv/grafana:/var/lib/grafana
+    networks:
+      - proxy
+      - pg_backend
+      - monitoring
+
+secrets:
+  grafana_admin_password:
+    file: ./secrets/grafana_admin_password
+  grafana_app_password:
+    file: ../postgres/secrets/grafana_app_password
+
+networks:
+  proxy:
+    external: true
+    name: proxy
+  pg_backend:
+    external: true
+    name: pg_backend
+  monitoring:
+    external: true
+    name: monitoring

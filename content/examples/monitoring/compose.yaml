@@ -1,0 +1,56 @@
+services:
+  prometheus:
+    image: prom/prometheus:v3.15.1
+    container_name: prometheus
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=15d
+      - --web.enable-lifecycle
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - /srv/prometheus/data:/prometheus
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - monitoring
+
+  node-exporter:
+    image: quay.io/prometheus/node-exporter:v1.12.1
+    container_name: node-exporter
+    restart: unless-stopped
+    network_mode: host
+    pid: host
+    command:
+      - --path.rootfs=/host
+    volumes:
+      - /:/host:ro,rslave
+
+  postgres-exporter:
+    image: quay.io/prometheuscommunity/postgres-exporter:v0.21.1
+    container_name: postgres-exporter
+    restart: unless-stopped
+    user: "65534:65534"
+    environment:
+      DATA_SOURCE_USER: metrics_reader
+    command:
+      - --datasource.uri=postgres:5432/appdb?sslmode=disable
+      - --datasource.pass-file=/run/secrets/postgres_exporter_password
+    secrets:
+      - postgres_exporter_password
+    networks:
+      - monitoring
+      - pg_backend
+
+secrets:
+  postgres_exporter_password:
+    file: ./secrets/postgres_exporter_password
+
+networks:
+  monitoring:
+    external: true
+    name: monitoring
+  pg_backend:
+    external: true
+    name: pg_backend

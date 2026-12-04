@@ -1,0 +1,98 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: postgres_18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      PGDATA: /var/lib/postgresql/data
+      POSTGRES_INITDB_WALDIR: /var/lib/postgresql/wal
+      PGPORT: "5432"
+    secrets:
+      - postgres_password
+    ports:
+      - "127.0.0.1:5432:5432"
+    networks:
+      - pg_backend
+    volumes:
+      - /srv/postgres/data:/var/lib/postgresql/data
+      - /srv/postgres/wal:/var/lib/postgresql/wal
+      - /srv/postgres/archive:/var/lib/postgresql/archive
+      - ./conf/pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+      - ./conf/config.ini:/etc/postgresql/config.ini:ro
+    command:
+      - postgres
+      - -c
+      - port=5432
+      - -c
+      - hba_file=/etc/postgresql/pg_hba.conf
+      - -c
+      - wal_level=replica
+      - -c
+      - archive_mode=on
+      - -c
+      - "archive_command=test -f /var/lib/postgresql/archive/wal/%f || cp %p /var/lib/postgresql/archive/wal/%f"
+      - -c
+      - logging_collector=on
+      - -c
+      - log_directory=/var/lib/postgresql/archive/pglog
+      - -c
+      - log_filename=postgresql-%Y-%m-%d.log
+      - -c
+      - log_rotation_age=1d
+      - -c
+      - log_rotation_size=0
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  postgres-setup:
+    image: postgres:18
+    container_name: postgres_setup
+    profiles:
+      - db-maintenance
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PG_CONFIG_FILE: /etc/postgresql/config.ini
+      POSTGRES_DB: postgres
+    secrets:
+      - postgres_password
+      - dba_password
+      - grafana_app_password
+      - prometheus_exporter_password
+    volumes:
+      - ./conf/config.ini:/etc/postgresql/config.ini:ro
+      - ./init/bash_common.sh:/opt/pg/bash_common.sh:ro
+      - ./init/10-create-roles.sh:/opt/pg/init/10-create-roles.sh:ro
+      - ./init/roles:/opt/pg/init/roles:ro
+      - ./init/tasks:/opt/pg/init/tasks:ro
+    command:
+      - /bin/bash
+      - /opt/pg/init/10-create-roles.sh
+    restart: "no"
+    networks:
+      - pg_backend
+
+secrets:
+  postgres_password:
+    file: ./secrets/postgres_password
+  dba_password:
+    file: ./secrets/dba_password
+  grafana_app_password:
+    file: ./secrets/grafana_app_password
+  prometheus_exporter_password:
+    file: ../../monitoring/secrets/postgres_exporter_password
+
+networks:
+  pg_backend:
+    external: true
+    name: pg_backend

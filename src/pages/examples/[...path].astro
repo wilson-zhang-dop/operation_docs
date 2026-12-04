@@ -1,0 +1,83 @@
+---
+import SiteLayout from "@ops-runbook/astro-notes-theme/layout";
+import { getSiteName, getSiteNavigation } from "../../lib/site-notes";
+import { listExampleSources } from "../../lib/example-sources";
+
+export async function getStaticPaths() {
+  const examples = listExampleSources();
+  return examples.map((example) => ({
+    params: { path: example.path },
+    props: example,
+  }));
+}
+
+const { path, filename, source, language } = Astro.props;
+const languageLabel = language.toUpperCase();
+const categoryPath = `/${path.split("/")[0]}/`;
+const categoryLabel = { infra: "基础设施", persistence: "持久化", monitoring: "监控与可观测性" }[path.split("/")[0]] ?? "知识库";
+const navigation = await getSiteNavigation();
+const siteName = await getSiteName();
+---
+<SiteLayout siteName={siteName} title={filename} description={`源码样例：${path}`} navigation={navigation}>
+  <section class="source-page">
+    <div class="source-kicker">SOURCE FILE</div>
+    <h1>{filename}</h1>
+    <p class="source-description">源码使用公共布局展示。需要本地使用时，可复制代码或下载文件。</p>
+    <div class="source-toolbar">
+      <span class="source-path">{path}</span>
+      <div class="source-actions">
+        <span class="source-language">{languageLabel}</span>
+        <button type="button" data-copy-source>复制代码</button>
+        <button type="button" data-download-source data-filename={filename}>下载源文件</button>
+      </div>
+    </div>
+    <pre class="source-code" aria-label={`${filename} 源代码`}><code class={`language-${language}`}>{source}</code></pre>
+    <a class="back-link" href={categoryPath}>返回{categoryLabel}手册</a>
+  </section>
+</SiteLayout>
+
+<script>
+  const sourcePages = document.querySelectorAll<HTMLElement>(".source-page");
+
+  sourcePages.forEach((page) => {
+    const code = page.querySelector("pre code")?.textContent ?? "";
+    const copyButton = page.querySelector<HTMLButtonElement>("[data-copy-source]");
+    const downloadButton = page.querySelector<HTMLButtonElement>("[data-download-source]");
+
+    copyButton?.addEventListener("click", async () => {
+      let copied = false;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(code);
+          copied = true;
+        }
+      } catch {
+        copied = false;
+      }
+
+      if (!copied) {
+        const textarea = document.createElement("textarea");
+        textarea.value = code;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.append(textarea);
+        textarea.select();
+        copied = document.execCommand("copy");
+        textarea.remove();
+      }
+
+      copyButton.textContent = copied ? "已复制" : "复制失败";
+      window.setTimeout(() => { copyButton.textContent = "复制代码"; }, 1800);
+    });
+
+    downloadButton?.addEventListener("click", () => {
+      const file = downloadButton.dataset.filename ?? "source.txt";
+      const blobUrl = URL.createObjectURL(new Blob([code], { type: "text/plain;charset=utf-8" }));
+      const download = document.createElement("a");
+      download.href = blobUrl;
+      download.download = file;
+      download.click();
+      window.setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+    });
+  });
+</script>

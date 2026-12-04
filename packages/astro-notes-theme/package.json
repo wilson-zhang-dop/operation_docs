@@ -1,0 +1,13 @@
+{
+  "name": "@ops-runbook/astro-notes-theme",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./layout": "./src/SiteLayout.astro",
+    "./home": "./src/HomePage.astro",
+    "./theme.css": "./src/theme.css"
+  },
+  "peerDependencies": {
+    "astro": ">=7.0.0"
+  }
+}

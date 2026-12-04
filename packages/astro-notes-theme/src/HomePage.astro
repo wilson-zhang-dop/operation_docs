@@ -1,0 +1,62 @@
+---
+type Hero = {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  actionLabel: string;
+  actionHref: string;
+};
+
+type Category = {
+  href: string;
+  number: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  tags: string[];
+};
+
+interface Props {
+  hero: Hero;
+  categories: Category[];
+}
+
+const { hero, categories } = Astro.props;
+---
+
+<section class="hero">
+  <div class="eyebrow"><span class="eyebrow-mark">KB</span> {hero.eyebrow}</div>
+  <h1>{hero.title}<br /><span>{hero.subtitle}</span></h1>
+  <p>{hero.description}</p>
+  <a class="hero-link" href={hero.actionHref}>{hero.actionLabel} <span aria-hidden="true">→</span></a>
+  <div class="hero-decoration" aria-hidden="true">
+    <span class="decoration-ring"></span>
+    <span class="decoration-core">READ<br />APPLY</span>
+    <span class="decoration-label">DISCOVER · LEARN · REUSE</span>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="category-heading">
+  <div class="section-heading">
+    <div>
+      <div class="section-kicker">EXPLORE THE LIBRARY</div>
+      <h2 id="category-heading">按领域浏览</h2>
+    </div>
+    <span class="section-count">{String(categories.length).padStart(2, "0")} 个主题</span>
+  </div>
+  <div class="category-grid">
+    {categories.map((category) => (
+      <a class="category-card" href={category.href}>
+        <div class="card-top">
+          <span class="card-number">{category.number}</span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </div>
+        <h3>{category.title}</h3>
+        <div class="card-subtitle">{category.subtitle}</div>
+        <p>{category.description}</p>
+        <div class="tag-list">{category.tags.map((tag) => <span>{tag}</span>)}</div>
+      </a>
+    ))}
+  </div>
+</section>

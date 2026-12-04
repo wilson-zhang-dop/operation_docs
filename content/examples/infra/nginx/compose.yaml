@@ -1,0 +1,28 @@
+services:
+  nginx:
+    image: nginx:stable-alpine
+    container_name: nginx-proxy
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./conf.d:/etc/nginx/conf.d:ro
+      - ./routes:/etc/nginx/routes:ro
+      - ./letsencrypt/www:/var/www/certbot:ro
+      - ./letsencrypt/conf:/etc/letsencrypt:ro
+    networks:
+      - proxy
+
+  certbot:
+    image: certbot/certbot:latest
+    profiles:
+      - tls
+    volumes:
+      - ./letsencrypt/www:/var/www/certbot
+      - ./letsencrypt/conf:/etc/letsencrypt
+    entrypoint: ["certbot"]
+
+networks:
+  proxy:
+    external: true
+    name: proxy

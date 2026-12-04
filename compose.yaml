@@ -1,0 +1,21 @@
+services:
+  astro-notes:
+    build: .
+    image: ops-runbook-framework:latest
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4321
+      CONTENT_SOURCE: /content
+      ASTRO_BASE_PATH: /runbook
+    expose:
+      - "4321"
+    volumes:
+      - ./content:/content:ro
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
+    name: proxy

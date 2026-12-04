@@ -1,5 +1,9 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig } from "astro/config";
 
-// https://astro.build/config
-export default defineConfig({});
+const base = process.env.ASTRO_BASE_PATH || "/";
+
+export default defineConfig({
+  base,
+  trailingSlash: "always",
+});

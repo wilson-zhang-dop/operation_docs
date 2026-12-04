@@ -1,0 +1,21 @@
+---
+import { getCollection, render } from "astro:content";
+import SiteLayout from "@ops-runbook/astro-notes-theme/layout";
+import { getSiteName, getSiteNavigation } from "../lib/site-notes";
+
+export async function getStaticPaths() {
+  const notes = await getCollection("notes");
+  return notes.map((note) => ({
+    params: { slug: note.id.replace(/\/index$/, "") },
+    props: { note },
+  }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+const navigation = await getSiteNavigation();
+const siteName = await getSiteName();
+---
+<SiteLayout siteName={siteName} title={note.data.title} description={note.data.description} navigation={navigation}>
+  <Content />
+</SiteLayout>

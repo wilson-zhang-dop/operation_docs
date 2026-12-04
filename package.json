@@ -1,5 +1,5 @@
 {
-  "name": "operation_docs",
+  "name": "ops-runbook",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -9,9 +9,14 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "python:lint": "ruff check .",
+    "python:lint:fix": "ruff check . --fix",
+    "python:format": "ruff format .",
+    "python:format:check": "ruff format --check ."
   },
   "dependencies": {
+    "@ops-runbook/astro-notes-theme": "workspace:*",
     "astro": "^7.4.13"
   }
 }
