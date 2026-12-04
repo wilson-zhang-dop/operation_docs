@@ -7,11 +7,10 @@ services:
       HOST: 0.0.0.0
       PORT: 4321
       CONTENT_SOURCE: /content
-      ASTRO_BASE_PATH: /runbook
     expose:
       - "4321"
     volumes:
-      - ./content:/content:ro
+      - "${ASTRO_NOTES_CONTENT_PATH:-./content}:/content:ro"
     networks:
       - proxy
 

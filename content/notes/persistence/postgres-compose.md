@@ -287,8 +287,8 @@ docker exec postgres_18 psql -U postgres -d postgres -c 'SELECT version();'
 
 ## 关联文件
 
-- [Compose 原始 YAML](/runbook/examples/persistence/postgres/pg18_compose.yaml)
-- [PostgreSQL 配置参数](/runbook/examples/persistence/postgres/conf/config.ini)
-- [客户端访问规则 pg_hba.conf](/runbook/examples/persistence/postgres/conf/pg_hba.conf)
-- [角色初始化主脚本](/runbook/examples/persistence/postgres/init/10-create-roles.sh)
-- [平台集成部署顺序](/runbook/platform/)
+- [Compose 原始 YAML](/examples/persistence/postgres/pg18_compose.yaml)
+- [PostgreSQL 配置参数](/examples/persistence/postgres/conf/config.ini)
+- [客户端访问规则 pg_hba.conf](/examples/persistence/postgres/conf/pg_hba.conf)
+- [角色初始化主脚本](/examples/persistence/postgres/init/10-create-roles.sh)
+- [平台集成部署顺序](/platform/)

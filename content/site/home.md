@@ -8,7 +8,7 @@ hero:
   subtitle: 都有清晰路径。
   description: 个人运维知识库，按技术领域沉淀部署步骤、验证方法、故障排查和恢复流程。快速找到手册，也让每次操作都能复用。
   actionLabel: 浏览平台部署手册
-  actionHref: /runbook/platform/
+  actionHref: /platform/
 ---
 
 # 运维知识库

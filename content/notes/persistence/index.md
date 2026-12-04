@@ -28,11 +28,11 @@ homeCard:
 
 ## 当前手册与样例
 
-- [单机 Docker 平台集成 MOP](/runbook/platform/)
-- [PostgreSQL Compose 部署说明](/runbook/persistence/postgres-compose/)
-- [Compose YAML 原文件](/runbook/examples/persistence/postgres/pg18_compose.yaml)
-- [PostgreSQL 配置](/runbook/examples/persistence/postgres/conf/config.ini)
-- [pg_hba.conf](/runbook/examples/persistence/postgres/conf/pg_hba.conf)
-- [模块化初始化脚本](/runbook/examples/persistence/postgres/init/10-create-roles.sh)
+- [单机 Docker 平台集成 MOP](/platform/)
+- [PostgreSQL Compose 部署说明](/persistence/postgres-compose/)
+- [Compose YAML 原文件](/examples/persistence/postgres/pg18_compose.yaml)
+- [PostgreSQL 配置](/examples/persistence/postgres/conf/config.ini)
+- [pg_hba.conf](/examples/persistence/postgres/conf/pg_hba.conf)
+- [模块化初始化脚本](/examples/persistence/postgres/init/10-create-roles.sh)
 
 数据库专项手册应明确版本、数据目录、备份恢复验证和回退路径；部署示例中的凭据仅通过 secret 文件提供。

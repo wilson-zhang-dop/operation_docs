@@ -54,7 +54,7 @@ docker compose up -d
 docker compose logs -f astro-notes
 ~~~
 
-默认将当前 `content/` 挂载到容器的 `/content`，监听宿主机 4321 端口。需要挂载别处时设置 `ASTRO_NOTES_CONTENT_PATH`；需要更改端口时设置 `ASTRO_NOTES_PORT`。内容更新后重启容器以重新生成站点：
+Compose 将 Astro 容器加入已存在的 Docker `proxy` 网络，供同网络中的 Nginx 以 `astro-notes:4321` 访问；应用端口不直接映射到宿主机。运行前先创建 `proxy` 网络，并设置 `ASTRO_NOTES_CONTENT_PATH` 指向服务器上的笔记目录。完整服务器部署步骤见 `docs/deploy-proxy-network.md`。内容更新后重启容器以重新生成站点：
 
 ~~~sh
 docker compose restart astro-notes

@@ -66,16 +66,16 @@ Node Exporter 使用 host 网络模式，Prometheus 访问 host.docker.internal:
 
 源码样例按领域存放在 content/examples/：PostgreSQL 属于 persistence，Nginx 属于 infra，Grafana、Prometheus 和 Exporter 属于 monitoring；站点通过统一页面展示代码块并提供复制和下载。PostgreSQL 脚本按角色拆分；样例使用通用名称和路径，部署前映射到现场值。
 
-- [PostgreSQL Compose 部署说明](/runbook/persistence/postgres-compose/)
-- [Compose YAML 原文件](/runbook/examples/persistence/postgres/pg18_compose.yaml)
-- [PostgreSQL 配置](/runbook/examples/persistence/postgres/conf/config.ini)
-- [PostgreSQL HBA](/runbook/examples/persistence/postgres/conf/pg_hba.conf)
-- [Grafana Compose](/runbook/examples/monitoring/grafana/compose.yaml)
-- [Monitoring Compose](/runbook/examples/monitoring/compose.yaml)
-- [Prometheus scrape 配置](/runbook/examples/monitoring/prometheus/prometheus.yml)
-- [Nginx Compose](/runbook/examples/infra/nginx/compose.yaml)
-- [DNS 审核期间 HTTP 路由](/runbook/examples/infra/nginx/conf.d/default.conf)
-- [DNS ready HTTPS 路由](/runbook/examples/infra/nginx/dns-ready/default.conf)
+- [PostgreSQL Compose 部署说明](/persistence/postgres-compose/)
+- [Compose YAML 原文件](/examples/persistence/postgres/pg18_compose.yaml)
+- [PostgreSQL 配置](/examples/persistence/postgres/conf/config.ini)
+- [PostgreSQL HBA](/examples/persistence/postgres/conf/pg_hba.conf)
+- [Grafana Compose](/examples/monitoring/grafana/compose.yaml)
+- [Monitoring Compose](/examples/monitoring/compose.yaml)
+- [Prometheus scrape 配置](/examples/monitoring/prometheus/prometheus.yml)
+- [Nginx Compose](/examples/infra/nginx/compose.yaml)
+- [DNS 审核期间 HTTP 路由](/examples/infra/nginx/conf.d/default.conf)
+- [DNS ready HTTPS 路由](/examples/infra/nginx/dns-ready/default.conf)
 
 ## 部署顺序
 
@@ -171,4 +171,4 @@ Exporter v0.21.1 使用 DATA_SOURCE_USER 设置 PostgreSQL 用户，使用 --dat
 
 ## 质量规则
 
-本项目使用 Ruff 管理 Python 文件的 lint 和格式。Ruff 不负责格式化 Astro、JavaScript、TypeScript、YAML 或 Markdown。配置在根 pyproject.toml，开发依赖在 requirements-dev.txt，详见 [Python 质量规范](/runbook/standards/python-quality/)。
+本项目使用 Ruff 管理 Python 文件的 lint 和格式。Ruff 不负责格式化 Astro、JavaScript、TypeScript、YAML 或 Markdown。配置在根 pyproject.toml，开发依赖在 requirements-dev.txt，详见 [Python 质量规范](/standards/python-quality/)。

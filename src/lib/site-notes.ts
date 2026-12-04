@@ -19,42 +19,16 @@ export type NavigationSection = {
 
 type NoteEntry = Awaited<ReturnType<typeof getCollection<"notes">>>[number];
 
-const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
-
-function notePath(id: string): string {
-  const route = id.replace(/\/index$/, "");
-  return `${basePath}/${route}/`;
-}
-/**
 function notePath(id: string): string {
   const route = id.replace(/\/index$/, "");
   return `/${route}/`;
 }
-**/
 
-/**
 function categoryNotes(notes: NoteEntry[]): NoteEntry[] {
   return notes
     .filter((note) => note.id.endsWith("/index") && note.id.split("/").length === 2)
     .sort((a, b) => {
       const orderDifference = (a.data.navigation?.order ?? 99) - (b.data.navigation?.order ?? 99);
-      return orderDifference || a.data.title.localeCompare(b.data.title);
-    });
-}
-**/
-function categoryNotes(notes: NoteEntry[]): NoteEntry[] {
-  return notes
-    .filter((note) => {
-      const id = note.id.replace(/\/index$/, "");
-      const isTopLevel = id.split("/").length === 1;
-      const isCategoryIndex =
-        note.id.endsWith("/index") || note.data.navigation?.key === id;
-
-      return isTopLevel && isCategoryIndex;
-    })
-    .sort((a, b) => {
-      const orderDifference =
-        (a.data.navigation?.order ?? 99) - (b.data.navigation?.order ?? 99);
       return orderDifference || a.data.title.localeCompare(b.data.title);
     });
 }

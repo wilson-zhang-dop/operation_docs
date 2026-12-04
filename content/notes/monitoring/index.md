@@ -28,9 +28,9 @@ homeCard:
 
 ## 当前手册与样例
 
-- [单机 Docker 平台集成 MOP](/runbook/platform/)
-- [Prometheus、Node Exporter 和 PostgreSQL Exporter Compose](/runbook/examples/monitoring/compose.yaml)
-- [Grafana Compose](/runbook/examples/monitoring/grafana/compose.yaml)
-- [Prometheus 抓取配置](/runbook/examples/monitoring/prometheus/prometheus.yml)
+- [单机 Docker 平台集成 MOP](/platform/)
+- [Prometheus、Node Exporter 和 PostgreSQL Exporter Compose](/examples/monitoring/compose.yaml)
+- [Grafana Compose](/examples/monitoring/grafana/compose.yaml)
+- [Prometheus 抓取配置](/examples/monitoring/prometheus/prometheus.yml)
 
 优先记录采集链路、所需权限和验收查询；Dashboard 应链接到对应服务手册，避免成为脱离运行流程的孤立配置。
